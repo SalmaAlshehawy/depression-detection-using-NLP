@@ -1,4 +1,16 @@
 .env
-__pycache__/
+venv/
+
+**pycache**/
 *.pyc
+*.pyo
+*.pyd
+
 .DS_Store
+
+.idea/
+.vscode/
+
+.pytest_cache/
+.coverage
+htmlcov/

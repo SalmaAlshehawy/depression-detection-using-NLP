@@ -18,21 +18,21 @@ def load_models():
     try:
         # Try loading with joblib first (recommended for sklearn models)
         try:
-            english_model = joblib.load('English_model.pkl')
-            english_vectorizer = joblib.load('English_vectorizer.pkl')
-            arabic_model = joblib.load('Arabic_model.pkl')
-            arabic_vectorizer = joblib.load('Arabic_vectorizer.pkl')
+            english_model = joblib.load('models/English_model.pkl')
+            english_vectorizer = joblib.load('models/English_vectorizer.pkl')
+            arabic_model = joblib.load('models/Arabic_model.pkl')
+            arabic_vectorizer = joblib.load('models/Arabic_vectorizer.pkl')
             print("✅ Models loaded successfully with joblib")
         except Exception as joblib_error:
             print(f"Joblib loading failed: {joblib_error}")
             # Fallback to pickle
-            with open('English_model.pkl', 'rb') as f:
+            with open('models/English_model.pkl', 'rb') as f:
                 english_model = pickle.load(f)
-            with open('English_vectorizer.pkl', 'rb') as f:
+            with open('models/English_vectorizer.pkl', 'rb') as f:  
                 english_vectorizer = pickle.load(f)
-            with open('Arabic_model.pkl', 'rb') as f:
+            with open('models/Arabic_model.pkl', 'rb') as f:
                 arabic_model = pickle.load(f)
-            with open('Arabic_vectorizer.pkl', 'rb') as f:
+            with open('models/Arabic_vectorizer.pkl', 'rb') as f:
                 arabic_vectorizer = pickle.load(f)
             print("✅ Models loaded successfully with pickle")
         
@@ -54,21 +54,21 @@ def load_models():
         print("Loading models...")
         # Try loading with joblib first (recommended for sklearn models)
         try:
-            english_model = joblib.load('English_model.pkl')
-            english_vectorizer = joblib.load('English_vectorizer.pkl')
-            arabic_model = joblib.load('Arabic_model.pkl')
-            arabic_vectorizer = joblib.load('Arabic_vectorizer.pkl')
+            english_model = joblib.load('models/English_model.pkl')
+            english_vectorizer = joblib.load('models/English_vectorizer.pkl')
+            arabic_model = joblib.load('models/Arabic_model.pkl')
+            arabic_vectorizer = joblib.load('models/Arabic_vectorizer.pkl')
             print("✅ Models loaded successfully with joblib")
         except Exception as joblib_error:
             print(f"Joblib loading failed: {joblib_error}")
             # Fallback to pickle
-            with open('English_model.pkl', 'rb') as f:
+            with open('models/English_model.pkl', 'rb') as f:
                 english_model = pickle.load(f)
-            with open('English_vectorizer.pkl', 'rb') as f:
+            with open('models/English_vectorizer.pkl', 'rb') as f:  
                 english_vectorizer = pickle.load(f)
-            with open('Arabic_model.pkl', 'rb') as f:
+            with open('models/Arabic_model.pkl', 'rb') as f:
                 arabic_model = pickle.load(f)
-            with open('Arabic_vectorizer.pkl', 'rb') as f:
+            with open('models/Arabic_vectorizer.pkl', 'rb') as f:
                 arabic_vectorizer = pickle.load(f)
             print("✅ Models loaded successfully with pickle")
         
