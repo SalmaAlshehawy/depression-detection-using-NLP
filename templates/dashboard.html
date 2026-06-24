@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Mental Health Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <h1 class="card-title">
+                        {% if language == 'arabic' %}
+                            مساعد الصحة النفسية
+                        {% else %}
+                            Mental Health Dashboard
+                        {% endif %}
+                    </h1>
+                    <p class="lead">
+                        {% if language == 'arabic' %}
+                            اختر طريقة التحليل التي تفضلها
+                        {% else %}
+                            Choose your preferred analysis method
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Twitter Analysis Card -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fab fa-twitter" style="font-size: 3rem; color: #1DA1F2;"></i>
+                                </div>
+                                <h5 class="card-title">
+                                    {% if language == 'arabic' %}
+                                        تحليل تويتر
+                                    {% else %}
+                                        Twitter Analysis
+                                    {% endif %}
+                                </h5>
+                                <p class="card-text">
+                                    {% if language == 'arabic' %}
+                                        تحليل التغريدات الأخيرة للمستخدم للكشف عن علامات الاكتئاب
+                                    {% else %}
+                                        Analyze recent tweets to detect signs of depression
+                                    {% endif %}
+                                </p>
+                                <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        {% if language == 'arabic' %}
+                                            2-3 دقائق
+                                        {% else %}
+                                            2-3 minutes
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                <a href="/twitter_analysis" class="btn btn-primary">
+                                    {% if language == 'arabic' %}
+                                        ابدأ التحليل
+                                    {% else %}
+                                        Start Analysis
+                                    {% endif %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chatbot Questionnaire Card -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-success">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-robot" style="font-size: 3rem; color: #28a745;"></i>
+                                </div>
+                                <h5 class="card-title">
+                                    {% if language == 'arabic' %}
+                                        الاستبيان التفاعلي
+                                    {% else %}
+                                        Interactive Questionnaire
+                                    {% endif %}
+                                </h5>
+                                <p class="card-text">
+                                    {% if language == 'arabic' %}
+                                        أجب على 10 أسئلة تفاعلية لتقييم حالتك النفسية
+                                    {% else %}
+                                        Answer 10 interactive questions to assess your mental health
+                                    {% endif %}
+                                </p>
+                                <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        {% if language == 'arabic' %}
+                                            5-7 دقائق
+                                        {% else %}
+                                            5-7 minutes
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                <a href="/chatbot" class="btn btn-success">
+                                    {% if language == 'arabic' %}
+                                        ابدأ الاستبيان
+                                    {% else %}
+                                        Start Questionnaire
+                                    {% endif %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Features Section -->
+                <div class="mt-5">
+                    <h4 class="mb-4">
+                        {% if language == 'arabic' %}
+                            الميزات
+                        {% else %}
+                            Features
+                        {% endif %}
+                    </h4>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shield-alt text-primary me-3"></i>
+                                <div>
+                                    <h6 class="mb-1">
+                                        {% if language == 'arabic' %}
+                                            آمن ومجهول
+                                        {% else %}
+                                            Secure & Anonymous
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            لا نحفظ بياناتك الشخصية
+                                        {% else %}
+                                            We don't store personal data
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-brain text-success me-3"></i>
+                                <div>
+                                    <h6 class="mb-1">
+                                        {% if language == 'arabic' %}
+                                            ذكاء اصطناعي متقدم
+                                        {% else %}
+                                            Advanced AI
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            نماذج مدربة على بيانات طبية
+                                        {% else %}
+                                            Models trained on medical data
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-hands-helping text-warning me-3"></i>
+                                <div>
+                                    <h6 class="mb-1">
+                                        {% if language == 'arabic' %}
+                                            دعم فوري
+                                        {% else %}
+                                            Immediate Support
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            توصيات وموارد مفيدة
+                                        {% else %}
+                                            Helpful recommendations
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disclaimer -->
+                <div class="mt-5 p-4 bg-warning bg-opacity-10 rounded">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-exclamation-triangle text-warning me-3 mt-1"></i>
+                        <div>
+                            <h6 class="text-warning">
+                                {% if language == 'arabic' %}
+                                    إخلاء مسؤولية مهم
+                                {% else %}
+                                    Important Disclaimer
+                                {% endif %}
+                            </h6>
+                            <small>
+                                {% if language == 'arabic' %}
+                                    هذه الأداة لأغراض إعلامية فقط ولا تحل محل الاستشارة الطبية المتخصصة. إذا كنت تعاني من أعراض شديدة، يرجى استشارة طبيب مختص.
+                                {% else %}
+                                    This tool is for informational purposes only and does not replace professional medical consultation. If you're experiencing severe symptoms, please consult a healthcare professional.
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Resources - Mental Health Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <i class="fas fa-hands-helping" style="font-size: 3rem; color: #28a745;"></i>
+                    <h1 class="card-title mt-3">
+                        {% if language == 'arabic' %}
+                            موارد الصحة النفسية
+                        {% else %}
+                            Mental Health Resources
+                        {% endif %}
+                    </h1>
+                    <p class="lead">
+                        {% if language == 'arabic' %}
+                            منصات موثوقة للدعم النفسي والاستشارات المتخصصة
+                        {% else %}
+                            Trusted platforms for mental health support and professional counseling
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <!-- Professional Platforms -->
+                <div class="mb-5">
+                    <h3 class="mb-4">
+                        <i class="fas fa-user-md me-2"></i>
+                        {% if language == 'arabic' %}
+                            منصات الاستشارة المتخصصة
+                        {% else %}
+                            Professional Counseling Platforms
+                        {% endif %}
+                    </h3>
+                    
+                    <div class="row g-4">
+                        {% for platform in platforms %}
+                        <div class="col-md-6">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-external-link-alt me-2"></i>
+                                        {{ platform.name }}
+                                    </h5>
+                                    <p class="card-text">{{ platform.description }}</p>
+                                    <a href="{{ platform.url }}" target="_blank" class="btn btn-success">
+                                        {% if language == 'arabic' %}
+                                            زيارة الموقع
+                                        {% else %}
+                                            Visit Website
+                                        {% endif %}
+                                        <i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Emergency Contacts -->
+                <div class="mb-5">
+                    <h3 class="mb-4 text-danger">
+                        <i class="fas fa-phone me-2"></i>
+                        {% if language == 'arabic' %}
+                            أرقام الطوارئ
+                        {% else %}
+                            Emergency Contacts
+                        {% endif %}
+                    </h3>
+                    
+                    <div class="row g-3">
+                        {% for contact in emergency_contacts %}
+                        <div class="col-md-4">
+                            <div class="card border-danger">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title text-danger">{{ contact.name }}</h6>
+                                    <div class="display-6 text-danger">{{ contact.number }}</div>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            متاح 24/7
+                                        {% else %}
+                                            Available 24/7
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Self-Care Tips -->
+                <div class="mb-5">
+                    <h3 class="mb-4">
+                        <i class="fas fa-heart me-2"></i>
+                        {% if language == 'arabic' %}
+                            نصائح للعناية بالصحة النفسية
+                        {% else %}
+                            Self-Care Tips
+                        {% endif %}
+                    </h3>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h6>
+                                        <i class="fas fa-moon me-2 text-primary"></i>
+                                        {% if language == 'arabic' %}
+                                            نوم صحي
+                                        {% else %}
+                                            Healthy Sleep
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            احرص على النوم 7-9 ساعات يومياً في أوقات منتظمة
+                                        {% else %}
+                                            Aim for 7-9 hours of sleep daily at regular times
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h6>
+                                        <i class="fas fa-running me-2 text-success"></i>
+                                        {% if language == 'arabic' %}
+                                            النشاط البدني
+                                        {% else %}
+                                            Physical Activity
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            مارس الرياضة بانتظام حتى لو كانت مجرد المشي
+                                        {% else %}
+                                            Exercise regularly, even if it's just walking
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h6>
+                                        <i class="fas fa-users me-2 text-info"></i>
+                                        {% if language == 'arabic' %}
+                                            التواصل الاجتماعي
+                                        {% else %}
+                                            Social Connection
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            حافظ على التواصل مع الأصدقاء والعائلة
+                                        {% else %}
+                                            Stay connected with friends and family
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h6>
+                                        <i class="fas fa-leaf me-2 text-warning"></i>
+                                        {% if language == 'arabic' %}
+                                            تقنيات الاسترخاء
+                                        {% else %}
+                                            Relaxation Techniques
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if language == 'arabic' %}
+                                            جرب التأمل، التنفس العميق، أو اليوغا
+                                        {% else %}
+                                            Try meditation, deep breathing, or yoga
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Warning Signs -->
+                <div class="mb-5">
+                    <h3 class="mb-4 text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {% if language == 'arabic' %}
+                            علامات تستدعي الانتباه
+                        {% else %}
+                            Warning Signs to Watch For
+                        {% endif %}
+                    </h3>
+                    
+                    <div class="card border-warning bg-warning bg-opacity-10">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        {% if language == 'arabic' %}
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>تغيرات مزاجية شديدة</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>فقدان الاهتمام بالأنشطة</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>اضطرابات في النوم</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>تغيرات في الشهية</li>
+                                        {% else %}
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Severe mood changes</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Loss of interest in activities</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Sleep disturbances</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Changes in appetite</li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        {% if language == 'arabic' %}
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>صعوبة في التركيز</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>الشعور بالذنب المفرط</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>أفكار حول الموت</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>انخفاض الطاقة</li>
+                                        {% else %}
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Difficulty concentrating</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Excessive guilt feelings</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Thoughts about death</li>
+                                        <li><i class="fas fa-circle me-2 text-warning"></i>Low energy levels</li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="text-center">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a href="/dashboard" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                {% if language == 'arabic' %}
+                                    العودة للوحة الرئيسية
+                                {% else %}
+                                    Back to Dashboard
+                                {% endif %}
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="/" class="btn btn-outline-secondary btn-lg w-100">
+                                <i class="fas fa-home me-2"></i>
+                                {% if language == 'arabic' %}
+                                    الصفحة الرئيسية
+                                {% else %}
+                                    Home Page
+                                {% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disclaimer -->
+                <div class="mt-5 p-4 border rounded bg-light">
+                    <h6 class="text-muted">
+                        <i class="fas fa-info-circle me-2"></i>
+                        {% if language == 'arabic' %}
+                            إخلاء مسؤولية
+                        {% else %}
+                            Disclaimer
+                        {% endif %}
+                    </h6>
+                    <small class="text-muted">
+                        {% if language == 'arabic' %}
+                            هذه الموارد مقدمة لأغراض إعلامية فقط ولا تحل محل الاستشارة الطبية المتخصصة. إذا كنت تعاني من أعراض شديدة أو مستمرة، يرجى استشارة مختص في الصحة النفسية. في حالات الطوارئ، اتصل برقم الطوارئ المحلي فوراً.
+                        {% else %}
+                            These resources are provided for informational purposes only and do not replace professional medical consultation. If you're experiencing severe or persistent symptoms, please consult a mental health professional. In emergency situations, contact your local emergency number immediately.
+                        {% endif %}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

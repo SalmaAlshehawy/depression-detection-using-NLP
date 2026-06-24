@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  depression-detector:
+    build: .
+    container_name: depression-detector-standalone
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# طريقة التشغيل:
+# docker-compose up -d
+# فتح المتصفح: http://localhost:5000

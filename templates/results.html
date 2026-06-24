@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - Mental Health Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <div class="mb-3">
+                        {% if result.is_depressed %}
+                            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ffc107;"></i>
+                        {% else %}
+                            <i class="fas fa-check-circle" style="font-size: 3rem; color: #28a745;"></i>
+                        {% endif %}
+                    </div>
+                    <h1 class="card-title">
+                        {% if language == 'arabic' %}
+                            نتائج التحليل
+                        {% else %}
+                            Analysis Results
+                        {% endif %}
+                    </h1>
+                </div>
+                
+                <!-- Main Result -->
+                <div class="row mb-5">
+                    <div class="col-md-8 mx-auto">
+                        <div class="alert {% if result.is_depressed %}alert-warning{% else %}alert-success{% endif %} text-center">
+                            <h4 class="mb-3">
+                                {% if result.is_depressed %}
+                                    {% if language == 'arabic' %}
+                                        تم اكتشاف علامات محتملة للاكتئاب
+                                    {% else %}
+                                        Potential Signs of Depression Detected
+                                    {% endif %}
+                                {% else %}
+                                    {% if language == 'arabic' %}
+                                        لم يتم اكتشاف علامات للاكتئاب
+                                    {% else %}
+                                        No Signs of Depression Detected
+                                    {% endif %}
+                                {% endif %}
+                            </h4>
+                            <p class="mb-0">
+                                {% if result.is_depressed %}
+                                    {% if language == 'arabic' %}
+                                        تشير النتائج إلى وجود علامات محتملة للاكتئاب. نوصي بشدة بالتحدث مع مختص في الصحة النفسية.
+                                    {% else %}
+                                        The analysis indicates potential signs of depression. We strongly recommend speaking with a mental health professional.
+                                    {% endif %}
+                                {% else %}
+                                    {% if language == 'arabic' %}
+                                        تشير النتائج إلى عدم وجود علامات واضحة للاكتئاب في النص المحلل.
+                                    {% else %}
+                                        The analysis shows no clear signs of depression in the analyzed text.
+                                    {% endif %}
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Analysis Details -->
+                <div class="row mb-5">
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5>
+                                    {% if language == 'arabic' %}
+                                        مستوى الثقة
+                                    {% else %}
+                                        Confidence Level
+                                    {% endif %}
+                                </h5>
+                                <div class="display-4 text-primary">{{ "%.1f"|format(result.confidence * 100) }}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5>
+                                    {% if language == 'arabic' %}
+                                        نوع التحليل
+                                    {% else %}
+                                        Analysis Type
+                                    {% endif %}
+                                </h5>
+                                <div class="display-6">
+                                    {% if analysis_type == 'twitter' %}
+                                        <i class="fab fa-twitter text-info"></i>
+                                        {% if language == 'arabic' %}
+                                            تحليل تويتر
+                                        {% else %}
+                                            Twitter Analysis
+                                        {% endif %}
+                                    {% else %}
+                                        <i class="fas fa-comments text-success"></i>
+                                        {% if language == 'arabic' %}
+                                            الاستبيان التفاعلي
+                                        {% else %}
+                                            Interactive Assessment
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="row g-3 mb-5">
+                    {% if result.is_depressed %}
+                    <div class="col-md-6">
+                        <a href="/recommendations" class="btn btn-warning btn-lg w-100">
+                            <i class="fas fa-hands-helping me-2"></i>
+                            {% if language == 'arabic' %}
+                                احصل على المساعدة
+                            {% else %}
+                                Get Help & Resources
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/dashboard" class="btn btn-outline-primary btn-lg w-100">
+                            <i class="fas fa-redo me-2"></i>
+                            {% if language == 'arabic' %}
+                                إعادة تحليل أخرى
+                            {% else %}
+                                Take Another Assessment
+                            {% endif %}
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="col-md-6">
+                        <a href="/dashboard" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-redo me-2"></i>
+                            {% if language == 'arabic' %}
+                                إعادة تحليل أخرى
+                            {% else %}
+                                Take Another Assessment
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="/recommendations" class="btn btn-outline-info btn-lg w-100">
+                            <i class="fas fa-info-circle me-2"></i>
+                            {% if language == 'arabic' %}
+                                موارد الصحة النفسية
+                            {% else %}
+                                Mental Health Resources
+                            {% endif %}
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Understanding Results -->
+                <div class="card border-0 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-info-circle me-2"></i>
+                            {% if language == 'arabic' %}
+                                فهم النتائج
+                            {% else %}
+                                Understanding Your Results
+                            {% endif %}
+                        </h5>
+                        
+                        {% if result.is_depressed %}
+                        <p class="mb-3">
+                            {% if language == 'arabic' %}
+                                تشير النتائج إلى وجود أنماط في النص قد تكون مرتبطة بعلامات الاكتئاب. هذا لا يعني تشخيصاً طبياً، بل مؤشر يستدعي المتابعة مع مختص.
+                            {% else %}
+                                The results indicate patterns in the text that may be associated with signs of depression. This is not a medical diagnosis, but rather an indicator that warrants follow-up with a professional.
+                            {% endif %}
+                        </p>
+                        {% else %}
+                        <p class="mb-3">
+                            {% if language == 'arabic' %}
+                                تشير النتائج إلى أن النص المحلل لا يحتوي على مؤشرات واضحة للاكتئاب. هذا أمر إيجابي، لكن تذكر أن الصحة النفسية تحتاج متابعة مستمرة.
+                            {% else %}
+                                The results suggest that the analyzed text does not contain clear indicators of depression. This is positive, but remember that mental health requires ongoing attention.
+                            {% endif %}
+                        </p>
+                        {% endif %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <h6>
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    {% if language == 'arabic' %}
+                                        مستوى الثقة
+                                    {% else %}
+                                        Confidence Level
+                                    {% endif %}
+                                </h6>
+                                <small class="text-muted">
+                                    {% if language == 'arabic' %}
+                                        يشير إلى مدى تأكد النموذج من النتيجة. مستوى أعلى يعني تأكد أكبر.
+                                    {% else %}
+                                        Indicates how certain the model is about the result. Higher levels mean greater certainty.
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>
+                                    <i class="fas fa-brain me-2"></i>
+                                    {% if language == 'arabic' %}
+                                        تحليل الذكاء الاصطناعي
+                                    {% else %}
+                                        AI Analysis
+                                    {% endif %}
+                                </h6>
+                                <small class="text-muted">
+                                    {% if language == 'arabic' %}
+                                        تم تدريب النموذج على آلاف النصوص لتحديد الأنماط المرتبطة بالاكتئاب.
+                                    {% else %}
+                                        The model was trained on thousands of texts to identify patterns associated with depression.
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Emergency Section (if depression detected) -->
+                {% if result.is_depressed %}
+                <div class="mt-4 p-4 border border-danger rounded bg-danger bg-opacity-10">
+                    <h6 class="text-danger">
+                        <i class="fas fa-phone me-2"></i>
+                        {% if language == 'arabic' %}
+                            في حالة الطوارئ
+                        {% else %}
+                            In Case of Emergency
+                        {% endif %}
+                    </h6>
+                    <p class="mb-2">
+                        {% if language == 'arabic' %}
+                            إذا كنت تفكر في إيذاء نفسك أو الآخرين، اتصل فوراً:
+                        {% else %}
+                            If you're thinking about harming yourself or others, contact immediately:
+                        {% endif %}
+                    </p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>
+                                {% if language == 'arabic' %}
+                                    خط المساعدة النفسية: 920033360
+                                {% else %}
+                                    Crisis Hotline: 988
+                                {% endif %}
+                            </strong>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>
+                                {% if language == 'arabic' %}
+                                    الطوارئ: 911
+                                {% else %}
+                                    Emergency: 911
+                                {% endif %}
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
