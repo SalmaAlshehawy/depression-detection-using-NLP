@@ -208,7 +208,32 @@ Training notebooks are available in:
 notebooks/
 ├── arabic_model_training.ipynb
 └── english_model_training.ipynb
+└── ml_model_comparison.ipynb
 ```
+
+---
+
+# Application Screenshots
+
+## Home Page
+
+![Home Page](screenshots/home%20page.jpg)
+
+## Mental Health Dashboard
+
+![Mental Health Dashboard](screenshots/Mental%20Health%20Dashboard.jpg)
+
+## Twitter Analysis
+
+![Twitter Analysis](screenshots/Twitter%20Analysis.jpg)
+
+## Interactive AI Questionnaire
+
+![Interactive AI Questionnaire](screenshots/Interactive%20AI%20Questionnaire.jpg)
+
+## Analysis Results
+
+![Analysis Results](screenshots/Analysis%20Results.jpg)
 
 ---
 
